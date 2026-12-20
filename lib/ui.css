@@ -1,0 +1,132 @@
+/*
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+*/
+
+/* The page (index.html): the graph area with its zoom buttons, the subjects
+   area next to it, the list and detail areas of the units, roles and subjects
+   tabs, the tables, and the dialogues. */
+
+/* the areas have 1em padding (global ui.css); for the graph it is a margin of
+   the svg, as sticky elements (zoom) stay inside the padding. block avoids the
+   gap below an inline svg */
+[is="x-ui-"] ui-rest > ui-content > ui-area.graph { padding: 0; }
+ui-area.graph > svg { display: block; flex: none; margin: 1em; }
+
+/* zoom buttons: at the bottom when the graph is smaller than the area, stuck
+   to the bottom left of the visible part when it is bigger */
+ui-area.graph:not(.inactive) {
+  display: flex;
+  flex-direction: column;
+}
+ui-area.graph > .zoom {
+  position: sticky;
+  left: 0.2em;
+  bottom: 0.2em;
+  margin-top: auto;
+  align-self: flex-start;
+  display: flex;
+  gap: 0.25em;
+}
+ui-area.graph > .zoom button {
+  width: 2em;
+  height: 2em;
+  padding: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* the filter line stays on top while the subjects scroll, covering them (also
+   in the padding of the area above it) */
+ui-area.subjects > .graphfilter {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 -1em 0 white, 0 0.5em 0 white;
+}
+
+/* units, roles and subjects tabs: list left, details right (like
+   cpee-resources) */
+[is="x-ui-"] ui-rest > ui-content > ui-area.listcolumn {
+  flex: 1 1 0%;
+  min-width: 12em;
+}
+[is="x-ui-"] ui-rest > ui-content > ui-area.detailcolumn {
+  flex: 2 1 0%;
+}
+
+/* the filter box and the table headers with the add line stay on top while
+   the list scrolls, covering the rows (also in the padding of the area above
+   them); the headers below the filter box (its 2em, see editor.css, + 0.5em
+   gap) */
+ui-area.listcolumn > .filterbox {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 -1em 0 white, 0 0.5em 0 white;
+}
+ui-area.listcolumn table.ui-table thead {
+  position: sticky;
+  top: 2.5em;
+  z-index: 1;
+}
+ui-area.listcolumn table.ui-table thead :is(th,td) {
+  background: white;
+}
+ui-area.listcolumn table.ui-table thead tr.new td {
+  background: var(--x-ui-content-light-background);
+}
+
+/* tables: columns as narrow as their content, left aligned, only the last
+   stretches; striped */
+[is="x-ui-"] table.ui-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+[is="x-ui-"] table.ui-table thead th {
+  font-weight: bold;
+  text-align: left;
+  padding: 0.3em 0.5em;
+}
+[is="x-ui-"] table.ui-table tbody td {
+  text-align: left;
+  padding: 0.1em 0.5em;
+}
+[is="x-ui-"] table.ui-table :is(th,td):not(:last-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+[is="x-ui-"] table.ui-table tbody tr:where(:nth-child(odd of :not(.hidden))) td { /* where: hover and selected win */
+  background-color: var(--x-ui-content-light-background);
+}
+/* the lists on the left start white, below the grey add line */
+[is="x-ui-"] ui-area.listcolumn table.ui-table tbody tr:where(:nth-child(odd of :not(.hidden))) td {
+  background-color: transparent;
+}
+[is="x-ui-"] ui-area.listcolumn table.ui-table tbody tr:where(:nth-child(even of :not(.hidden))) td {
+  background-color: var(--x-ui-content-light-background);
+}
+
+/* dialogues without a visible target point here, the top of the page */
+#dialogue_anchor {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+}

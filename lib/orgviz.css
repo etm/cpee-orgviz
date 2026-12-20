@@ -1,0 +1,268 @@
+/*
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+*/
+
+/* Styles of OrbitList and OrbitFlower. Rules for only one of them are scoped
+   with :where(.orbitlist) or :where(.orbitflower), which adds no specificity,
+   so the order below decides as it did in the separate pages. */
+
+.unit {
+  fill: #729fcf;
+  stroke: #204a87;
+  stroke-width:1.5;
+  cursor: pointer;
+}
+.role {
+  fill: #ad7fa8;
+  stroke: #5c3566;
+  stroke-width:1.5;
+  cursor: pointer;
+}
+.subject {
+  cursor: default;
+}
+table.subject td {
+  vertical-align: baseline;
+}
+/* uidash.css moves icons down 3.5px (for buttons), next to text less is enough */
+table.subject i.subjecticon:before, table.subject i.edit:before, table.members i.uidash-icon-user:before {
+  vertical-align: -1px;
+}
+table.subject i.edit {
+  cursor: pointer;
+  text-decoration: underline;
+}
+table.subject i.edit:hover {
+  color: #a40000;
+}
+/* Filter: and the criteria in one line; when they do not fit, all criteria
+   move below it, indented (the label sits in the padding) */
+.graphfilter {
+  margin-bottom: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 1em;
+}
+.graphfilter .label {
+  flex: none;
+  margin-left: -1em;
+  margin-right: 0.5em;
+}
+.graphfilter .criteria {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
+}
+.graphfilter .criterion {
+  white-space: nowrap;
+}
+.graphfilter .criterion.none {
+  color: #888;
+}
+.graphfilter i.reset {
+  cursor: pointer;
+}
+.graphfilter i.reset:before {
+  vertical-align: -1.5px;
+}
+.graphfilter i.reset:hover {
+  color: #a40000;
+}
+text {
+  font-size:10px;
+  font-style:normal;
+  font-variant:normal;
+  font-weight:normal;
+  font-stretch:normal;
+  line-height:100%;
+  letter-spacing:0px;
+  word-spacing:0px;
+  writing-mode:lr-tb;
+  text-anchor:start;
+  fill:#000000;
+  fill-opacity:1;
+  stroke:none;
+  font-family:Arial;
+}
+.labeltext {
+  font-weight:normal;
+}
+.btext {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+:where(.orbitlist) .btext {
+  font-weight:normal;
+  stroke-opacity: 1;
+  stroke-width: 1.5;
+}
+:where(.orbitflower) .btext {
+  stroke-width: 2.5;
+}
+.role rect.highlight, .unit rect.highlight, .role circle.highlight, .unit circle.highlight {
+  stroke: #a40000;
+}
+.subject:hover .labeltext {
+  fill:#a40000;
+  color:#a40000;
+}
+.subject.highlightrole .labeltext {
+  color:#ad7fa8;
+}
+.subject.highlightunit .labeltext {
+  color:#729fcf;
+}
+.subject.highlightrole .subjecticon {
+  stroke:#ad7fa8;
+  color:#ad7fa8;
+}
+.subject.highlightunit .subjecticon {
+  stroke:#729fcf;
+  color:#729fcf;
+}
+/* while a filter is set, the listed subjects are black */
+.filtered .subject.highlightrole .labeltext, .filtered .subject.highlightunit .labeltext,
+.filtered .subject.highlightrole .subjecticon, .filtered .subject.highlightunit .subjecticon {
+  color: inherit;
+}
+/* except those of a unit or role hovered on top of the filter */
+.filtered .subject.subunit .labeltext, .filtered .subject.subunit .subjecticon {
+  color:#729fcf;
+}
+.filtered .subject.subrole .labeltext, .filtered .subject.subrole .subjecticon {
+  color:#ad7fa8;
+}
+.left {
+  text-align: end;
+  text-anchor: end
+}
+.right {
+  text-align: start;
+  text-anchor: start
+}
+.unit.connect {
+  fill:none;
+  stroke: #204a87;
+  stroke-width:1;
+}
+.role.connect {
+  fill:none;
+  stroke: #5c3566;
+  stroke-width:1;
+}
+.unit.connect.highlight {
+  stroke: #a40000;
+  stroke-opacity: 1;
+}
+.role.connect.highlight {
+  stroke: #a40000;
+  stroke-opacity: 1;
+}
+.connect.inactive {
+  stroke-opacity: 0.1;
+}
+:where(.orbitlist) .connect.inactive {
+  stroke: #a40000;
+}
+/* the stroke-width of a relation is its attribute */
+.relation {
+  fill:none;
+  stroke: #777676;
+}
+:where(.orbitlist) .relation {
+  stroke-opacity: 0.5;
+}
+.relation.inactive {
+  stroke-opacity: 0.2;
+}
+.relation.role {
+  stroke-opacity: 1;
+  stroke: #5c3566;
+}
+.relation.unit {
+  stroke-opacity: 1;
+  stroke: #204a87;
+}
+.relation.highlight {
+  stroke-opacity: 1;
+  stroke-width: 1;
+  stroke: #a40000;
+}
+:where(.orbitlist) .unit .subjecticon {
+  fill:#ffffff;
+  stroke: #204a87;
+  stroke-width:1;
+}
+:where(.orbitlist) .role .subjecticon {
+  fill:#ffffff;
+  stroke: #5c3566;
+  stroke-width:1;
+}
+.subject .subjecticon {
+  fill:#ffffff;
+  stroke: #000000;
+  stroke-width:1;
+}
+.subjecticon.subjecthighlight {
+  stroke: #a40000;
+}
+.subjecticon.highlight {
+  stroke: #a40000;
+  color: #a40000;
+}
+.subjecticon.number {
+  font-style:normal;
+  font-variant:normal;
+  font-weight:normal;
+  font-stretch:normal;
+  line-height:100%;
+  letter-spacing:0px;
+  word-spacing:0px;
+  writing-mode:lr-tb;
+  text-anchor:start;
+  fill:#000000;
+  fill-opacity:1;
+  stroke:none;
+  font-family:Arial;
+}
+:where(.orbitlist) .subjecticon.number {
+  font-size:5px;
+}
+:where(.orbitflower) .subjecticon.number {
+  font-size:7px;
+}
+.subjecticon.number tspan {
+  text-anchor:middle;
+  text-align:center;
+}
+.subjecticon.number .inactive {
+  visibility:hidden;
+}
+:where(.orbitlist) .plainwhite {
+  fill: #ffffff;
+  stroke: none;
+}
+:where(.orbitflower) .plainwhite {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width:2.9;
+}
+.activefilter {
+  fill: #a40000;
+}

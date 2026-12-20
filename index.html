@@ -1,0 +1,238 @@
+<!--
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Organisation</title>
+
+    <!-- libs, do not modify. When local than load local libs. -->
+    <script type="text/javascript" src="/js_libs/jquery.min.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash_util.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash_dialogue.js"></script>
+    <script type="text/javascript" src="/js_libs/relaxngui.js"></script>
+
+    <link   rel="stylesheet"      href="/js_libs/uidash.css" type="text/css"/>
+    <link   rel="stylesheet"      href="/js_libs/uidash_dialogue.css" type="text/css"/>
+    <link   rel="stylesheet"      href="/js_libs/relaxngui.css" type="text/css"/>
+
+    <link   rel="stylesheet"      href="/global_ui/ui.css" type="text/css"/>
+
+    <!-- custom stuff, play arround  -->
+    <script type="text/javascript" src="lib/orgviz.js"></script>
+    <script type="text/javascript" src="lib/orbitlist.js"></script>
+    <script type="text/javascript" src="lib/orbitflower.js"></script>
+    <script type="text/javascript" src="lib/editor.js"></script>
+    <script type="text/javascript" src="lib/entities.js"></script>
+    <script type="text/javascript" src="lib/subjects.js"></script>
+    <script type="text/javascript" src="lib/ui.js"></script>
+    <link   rel="stylesheet"      href="lib/orgviz.css" type="text/css"/>
+    <link   rel="stylesheet"      href="lib/editor.css" type="text/css"/>
+    <link   rel="stylesheet"      href="lib/ui.css" type="text/css"/>
+  </head>
+  <body is="x-ui-">
+    <ui-rest id="main">
+      <ui-tabbar>
+        <ui-before                            ></ui-before>
+        <ui-tab class=""         data-tab="graph">Graph</ui-tab>
+        <ui-tab class="inactive" data-tab="units">Units</ui-tab>
+        <ui-tab class="inactive" data-tab="roles">Roles</ui-tab>
+        <ui-tab class="inactive" data-tab="subjects">Subjects</ui-tab>
+        <ui-behind                             ></ui-behind>
+        <ui-last                               ><a class="logo" href=".."></a></ui-last>
+      </ui-tabbar>
+      <ui-content>
+        <ui-area data-belongs-to-tab="graph" class="graph" style="flex: 3">
+          <svg xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="zoom"><button class="in" title="zoom in">+</button><button class="out" title="zoom out">−</button></div>
+        </ui-area>
+        <ui-resizehandle data-belongs-to-tab="graph" title="drag to resize"></ui-resizehandle>
+        <ui-area data-belongs-to-tab="graph" class="subjects" style="flex: 1"></ui-area>
+
+        <ui-area data-belongs-to-tab="units" class="listcolumn inactive" id="unitlist">
+          <span class="filterbox"><input type="search" class="filter" placeholder="Filter by name and parents"/><i class="uidash-icon-delete clear" title="clear filter"></i></span>
+          <table class="ui-table">
+            <thead>
+              <tr><th data-class="name">Name</th><th data-class="parents">Parents</th></tr>
+              <tr class="new" title="create a new unit"><td data-class="add" colspan="2"><i class="uidash-icon-add"></i></td></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </ui-area>
+        <ui-resizehandle data-belongs-to-tab="units" title="drag to resize" class="inactive"></ui-resizehandle>
+        <ui-area data-belongs-to-tab="units" class="detailcolumn inactive" id="unitdetail">
+          <div class="nothing">Select a unit on the left, or create a new one.</div>
+          <div class="detail hidden">
+            <div class="head"><h1></h1></div>
+            <div class="form"></div>
+            <div class="buttons">
+              <button name="save" disabled>Save</button>
+              <button name="revert" disabled>Revert</button>
+              <button name="delete">Delete</button>
+            </div>
+            <h2>Members</h2>
+            <div class="nothing nomembers">No subject is in this unit.</div>
+            <table class="ui-table members">
+              <thead>
+                <tr><th>Subject</th><th>Roles</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </ui-area>
+
+        <ui-area data-belongs-to-tab="roles" class="listcolumn inactive" id="rolelist">
+          <span class="filterbox"><input type="search" class="filter" placeholder="Filter by name and parents"/><i class="uidash-icon-delete clear" title="clear filter"></i></span>
+          <table class="ui-table">
+            <thead>
+              <tr><th data-class="name">Name</th><th data-class="parents">Parents</th></tr>
+              <tr class="new" title="create a new role"><td data-class="add" colspan="2"><i class="uidash-icon-add"></i></td></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </ui-area>
+        <ui-resizehandle data-belongs-to-tab="roles" title="drag to resize" class="inactive"></ui-resizehandle>
+        <ui-area data-belongs-to-tab="roles" class="detailcolumn inactive" id="roledetail">
+          <div class="nothing">Select a role on the left, or create a new one.</div>
+          <div class="detail hidden">
+            <div class="head"><h1></h1></div>
+            <div class="form"></div>
+            <div class="buttons">
+              <button name="save" disabled>Save</button>
+              <button name="revert" disabled>Revert</button>
+              <button name="delete">Delete</button>
+            </div>
+            <h2>Members</h2>
+            <div class="nothing nomembers">No subject has this role.</div>
+            <table class="ui-table members">
+              <thead>
+                <tr><th>Subject</th><th>Units</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </ui-area>
+
+        <ui-area data-belongs-to-tab="subjects" class="listcolumn inactive" id="subjectlist">
+          <span class="filterbox"><input type="search" class="filter" placeholder="Filter by name"/><i class="uidash-icon-delete clear" title="clear filter"></i></span>
+          <table class="ui-table">
+            <thead>
+              <tr><th data-class="name">Name</th><th data-class="units">Units</th><th data-class="roles">Roles</th></tr>
+              <tr class="new" title="create a new subject"><td data-class="add" colspan="3"><i class="uidash-icon-add"></i></td></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </ui-area>
+        <ui-resizehandle data-belongs-to-tab="subjects" title="drag to resize" class="inactive"></ui-resizehandle>
+        <ui-area data-belongs-to-tab="subjects" class="detailcolumn inactive" id="subjectdetail">
+          <div class="nothing">Select a subject on the left, or create a new one.</div>
+          <div class="detail hidden">
+            <div class="head"><h1></h1></div>
+            <div class="form"></div>
+            <div class="buttons">
+              <button name="save" disabled>Save</button>
+              <button name="revert" disabled>Revert</button>
+              <button name="delete">Delete</button>
+            </div>
+          </div>
+        </ui-area>
+      </ui-content>
+    </ui-rest>
+
+    <!-- filter area and subject line next to the graph -->
+    <template id="graphfilter">
+      <div class="graphfilter">
+        <span class="label">Filter:</span>
+        <span class="criteria">
+          <i class="criterion none">none</i>
+          <span class="criterion"><span class="name"></span> <i class="uidash-icon-delete reset" title="remove from filter"></i></span>
+        </span>
+      </div>
+    </template>
+    <template id="subjectline">
+      <table><tbody><tr>
+        <td><i class="uidash-icon-user subjecticon"></i></td>
+        <td class="labeltext"><i class="uidash-icon-edit edit" title="edit" data-subject=""></i> <span class="name"></span></td>
+      </tr></tbody></table>
+    </template>
+
+    <!-- added when the location of the model does not support saving -->
+    <template id="download">
+      <ui-tab class="inactive" data-tab="download">Download</ui-tab>
+      <ui-area data-belongs-to-tab="download" class="download inactive">
+        <p>Changes are only kept locally. Download the OrRBAC file to keep it.</p>
+        <button name="download">Download</button>
+      </ui-area>
+    </template>
+
+    <div id="dialogue_anchor"></div>
+    <ui-dialogue class="no-model" data-background="important">
+      <p>No organisation given, add ?model=&lt;url of the organisation xml&gt; to the address.</p>
+    </ui-dialogue>
+    <ui-dialogue class="load-failed" data-background="important">
+      <p>Could not load <span class="model"></span>: <span class="reason"></span></p>
+    </ui-dialogue>
+    <ui-dialogue class="render-failed" data-background="important">
+      <p>Could not show <span class="model"></span>: <span class="reason"></span></p>
+    </ui-dialogue>
+    <ui-dialogue class="no-save" data-positions="top-left">
+      <p>Your Or-RBAC files location does not support saving.</p>
+    </ui-dialogue>
+    <ui-dialogue class="save-failed" data-background="important">
+      <p>Saving failed: <span class="reason"></span></p>
+    </ui-dialogue>
+    <ui-dialogue class="name-empty" data-background="important">
+      <p>The name must not be empty.</p>
+    </ui-dialogue>
+    <ui-dialogue class="name-exists" data-background="important">
+      <p>A <span class="type"></span> "<span class="id"></span>" exists already.</p>
+    </ui-dialogue>
+    <ui-dialogue class="new" data-kind="unit">
+      <p>Create a unit without parents. If a unit of the same name already exists, it is selected instead.</p>
+      <p><input type="text" name="new" required placeholder="Unit name"/></p>
+      <button>create</button>
+    </ui-dialogue>
+    <ui-dialogue class="new" data-kind="role">
+      <p>Create a role without parents. If a role of the same name already exists, it is selected instead.</p>
+      <p><input type="text" name="new" required placeholder="Role name"/></p>
+      <button>create</button>
+    </ui-dialogue>
+    <ui-dialogue class="new" data-kind="subject">
+      <p>Create a subject without relations, add them on the right. If a subject of the same name already exists, it is selected instead.</p>
+      <p><input type="text" name="new" required placeholder="Subject name"/></p>
+      <button>create</button>
+    </ui-dialogue>
+    <ui-dialogue class="delete" data-kind="unit">
+      <p>Delete the unit "<span class="id"></span>"? It is also removed as parent of other units, and from the relations of subjects.</p>
+      <button>delete</button>
+    </ui-dialogue>
+    <ui-dialogue class="delete" data-kind="role">
+      <p>Delete the role "<span class="id"></span>"? It is also removed as parent of other roles, and from the relations of subjects.</p>
+      <button>delete</button>
+    </ui-dialogue>
+    <ui-dialogue class="delete" data-kind="subject">
+      <p>Delete the subject "<span class="id"></span>"?</p>
+      <button>delete</button>
+    </ui-dialogue>
+    <ui-dialogue class="no-relation" data-background="important">
+      <p>A subject needs at least one relation.</p>
+    </ui-dialogue>
+  </body>
+</html>

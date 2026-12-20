@@ -1,0 +1,35 @@
+<!--
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+-->
+
+<!-- a unit or a role: entities.js sets the name of the element (unit or role) -->
+<element name="unit" ns="http://cpee.org/ns/organisation/1.0" rngui:version="1.2" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:rngui="http://rngui.org">
+  <attribute name="id" rngui:label="Name">
+    <data type="string" rngui:label="Name"/>
+  </attribute>
+  <group rngui:header="Parents">
+    <zeroOrMore rngui:label="Add Parent">
+      <element name="parent" rngui:label="Parent">
+        <!-- the values (all others of the same type) are added by entities.js -->
+        <choice/>
+      </element>
+    </zeroOrMore>
+  </group>
+  <element name="permissions">
+    <empty/>
+  </element>
+</element>

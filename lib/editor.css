@@ -1,0 +1,110 @@
+/*
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+*/
+
+/* The editor (editor.js): list with a filter and sortable columns left,
+   details right. */
+
+/* filter with a clear icon inside at the end, grey while empty */
+.listcolumn .filterbox {
+  display: block;
+  position: relative;
+  margin-bottom: 0.5em;
+}
+.listcolumn input.filter {
+  width: 100%;
+  height: 2em;
+  box-sizing: border-box;
+  padding-right: 1.6em;
+}
+.listcolumn input.filter::-webkit-search-cancel-button {
+  appearance: none;
+}
+.listcolumn .filterbox i.clear {
+  position: absolute;
+  right: 0.3em;
+  top: 50%;
+  transform: translateY(calc(-50% + 1px));
+  line-height: 1;
+  cursor: pointer;
+}
+.listcolumn .filterbox i.clear:before {
+  vertical-align: 0;
+}
+.listcolumn .filterbox i.clear:hover {
+  color: #a40000;
+}
+.listcolumn input.filter:placeholder-shown + i.clear {
+  color: #aaa;
+  pointer-events: none;
+}
+
+/* sortable columns, selectable rows */
+.listcolumn table.ui-table thead th[data-class] {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.listcolumn table.ui-table thead th i.sort {
+  margin-left: 0.3em;
+}
+[is="x-ui-"] .listcolumn table.ui-table tbody td {
+  cursor: pointer;
+}
+[is="x-ui-"] .listcolumn table.ui-table tbody tr:hover td {
+  background-color: var(--x-ui-content-hover-background);
+}
+[is="x-ui-"] .listcolumn table.ui-table tbody tr.selected td {
+  background-color: #99cee6b0;
+}
+.listcolumn td[data-class=name] > i:before { /* icon in front of the name; uidash moves it down 3.5px, next to text 1px is enough */
+  vertical-align: -1px;
+}
+[is="x-ui-"] .listcolumn table.ui-table tbody td[data-class=name],
+[is="x-ui-"] .listcolumn table.ui-table tbody td[data-class=parents],
+[is="x-ui-"] table.members tbody td[data-class=name] {
+  white-space: nowrap;
+}
+
+/* the add line on top of the list */
+[is="x-ui-"] .listcolumn table.ui-table thead tr.new td {
+  cursor: pointer;
+  padding: 0.1em 0.5em;
+}
+[is="x-ui-"] .listcolumn table.ui-table thead tr.new td i:before {
+  vertical-align: -1px;
+}
+[is="x-ui-"] .listcolumn table.ui-table thead tr.new:hover td {
+  background-color: var(--x-ui-content-hover-background);
+}
+
+/* details */
+.detailcolumn div.nothing {
+  color: var(--x-ui-light-text-color, grey);
+}
+.detailcolumn div.head h1 {
+  margin: 0 0 0.5em 0;
+  font-size: 1.3em;
+}
+.detailcolumn h2 {
+  font-size: 1.1em;
+  margin: 1em 0 0.3em 0;
+}
+.detailcolumn .buttons {
+  display: flex;
+  gap: 0.5em;
+  padding-top: 1em;
+}

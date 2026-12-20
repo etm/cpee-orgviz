@@ -1,0 +1,94 @@
+<!--
+  This file is part of CPEE-ORGVIZ.
+
+  CPEE-ORGVIZ is free software: you can redistribute it and/or modify it under
+  the terms of the GNU Lesser General Public License as published by the Free
+  Software Foundation, either version 3 of the License, or (at your option) any
+  later version.
+
+  CPEE-ORGVIZ is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more
+  details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-ORGVIZ (file LICENSE in the main directory). If not, see
+  <http://www.gnu.org/licenses/>.
+-->
+
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" ns="http://cpee.org/ns/organisation/1.0">
+  <start>
+    <element name="organisation">
+      <ref name="units"/>
+      <ref name="roles"/>
+      <ref name="subjects"/>
+   	</element>
+  </start>
+
+  <define name="units">
+    <element name='units'>
+      <zeroOrMore>
+        <element name='unit'>
+          <ref name="thing"/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="roles">
+    <element name='roles'>
+      <zeroOrMore>
+        <element name='role'>
+          <ref name="thing"/>
+        </element>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="thing">
+    <attribute name="id">
+      <data type="string"/>
+    </attribute>
+    <zeroOrMore>
+      <element name='parent'>
+        <data type="string"/>
+      </element>
+    </zeroOrMore>
+    <ref name="permissions"/>
+  </define>
+
+  <define name="subjects">
+    <element name='subjects'>
+      <zeroOrMore>
+        <ref name="subject"/>
+      </zeroOrMore>
+    </element>
+  </define>
+
+  <define name="subject">
+    <element name='subject'>
+      <attribute name="id">
+        <data type="string"/>
+      </attribute>
+      <oneOrMore>
+        <choice>
+          <element name='relation'>
+            <attribute name="role">
+              <data type="string"/>
+            </attribute>
+            <attribute name="unit">
+              <data type="string"/>
+            </attribute>
+          </element>
+        </choice>
+      </oneOrMore>
+    </element>
+  </define>
+
+  <define name="permissions">
+    <element name='permissions'>
+      <empty/>
+    </element>
+  </define>
+
+</grammar>

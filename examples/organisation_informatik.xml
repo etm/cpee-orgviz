@@ -1,0 +1,562 @@
+<?xml version="1.0"?>
+<organisation xmlns="http://cpee.org/ns/organisation/1.0">
+  <units>
+    <unit id="Dekanat Informatik">
+      <permissions/>
+    </unit>
+    <unit id="Studienservicecenter Informatik">
+      <permissions/>
+    </unit>
+    <unit id="Fachdidaktik">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Theory and Applications of Algorithms">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Scientific Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Software Architectures">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Future Communication">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Entertainment Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Multimedia Information Systems">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Knowledge Engineering">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Workflow Systems and Technology">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Data Analytics and Computing">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+    <unit id="Bioinformatics and Computational Biology">
+      <parent>Dekanat Informatik</parent>
+      <permissions/>
+    </unit>
+  </units>
+  <roles>
+    <role id="Regular">
+      <permissions/>
+    </role>
+    <role id="Project">
+      <permissions/>
+    </role>
+    <role id="Senior Lecturer">
+      <permissions/>
+    </role>
+    <role id="Ass.Prof.">
+      <permissions/>
+    </role>
+    <role id="Univ.Prof.">
+      <permissions/>
+    </role>
+    <role id="Post.Doc.">
+      <parent>Project</parent>
+      <parent>Regular</parent>
+      <permissions/>
+    </role>
+    <role id="Prae.Doc.">
+      <parent>Project</parent>
+      <parent>Regular</parent>
+      <permissions/>
+    </role>
+    <role id="Staff">
+      <parent>Project</parent>
+      <parent>Regular</parent>
+      <permissions/>
+    </role>
+  </roles>
+  <subjects>
+    <subject id="Gabriele Kaiser">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Marcus Hudec">
+      <relation unit="Data Analytics and Computing" role="Univ.Prof."/>
+      <relation unit="Fachdidaktik" role="Univ.Prof."/>
+    </subject>
+    <subject id="Ioanna Lytra">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Prae.Doc."/>
+    </subject>
+    <subject id="Ewald Hotop">
+      <relation unit="Entertainment Computing" role="Regular"/>
+      <relation unit="Entertainment Computing" role="Staff"/>
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Staff"/>
+    </subject>
+    <subject id="Claudia Daniela M&#xFC;llauer">
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Staff"/>
+    </subject>
+    <subject id="Jasmin Brakmic">
+      <relation unit="Knowledge Engineering" role="Project"/>
+      <relation unit="Knowledge Engineering" role="Prae.Doc."/>
+    </subject>
+    <subject id="Katharina Funke-Kaiser">
+      <relation unit="Studienservicecenter Informatik" role="Regular"/>
+      <relation unit="Studienservicecenter Informatik" role="Staff"/>
+    </subject>
+    <subject id="Karlheinz Wachauer">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Martina L&#xF6;cker">
+      <relation unit="Dekanat Informatik" role="Regular"/>
+      <relation unit="Dekanat Informatik" role="Staff"/>
+    </subject>
+    <subject id="Bernd Lesser">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Benjamin Kitzinger">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Helmut Hlavacs">
+      <relation unit="Entertainment Computing" role="Univ.Prof."/>
+      <relation unit="Entertainment Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Manfred M&#xFC;cke">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Huy Tran">
+      <relation unit="Software Architectures" role="Project"/>
+      <relation unit="Software Architectures" role="Prae.Doc."/>
+    </subject>
+    <subject id="Reinhold Dunkl">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Prae.Doc."/>
+    </subject>
+    <subject id="Siegfried Benkner">
+      <relation unit="Scientific Computing" role="Univ.Prof."/>
+      <relation unit="Scientific Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Gabriele Uchida">
+      <relation unit="Data Analytics and Computing" role="Univ.Prof."/>
+      <relation unit="Fachdidaktik" role="Univ.Prof."/>
+    </subject>
+    <subject id="Karl Anton Fr&#xF6;schl">
+      <relation unit="Data Analytics and Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Claudia Achatz">
+      <relation unit="Studienservicecenter Informatik" role="Regular"/>
+      <relation unit="Studienservicecenter Informatik" role="Staff"/>
+    </subject>
+    <subject id="Melanie Neumeister">
+      <relation unit="Studienservicecenter Informatik" role="Regular"/>
+      <relation unit="Studienservicecenter Informatik" role="Staff"/>
+    </subject>
+    <subject id="Sven Findei&#xDF;">
+      <relation unit="Bioinformatics and Computational Biology" role="Regular"/>
+      <relation unit="Bioinformatics and Computational Biology" role="Post.Doc."/>
+    </subject>
+    <subject id="Michael Moldaschl">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Hana Strakova">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Brigitte Heichinger">
+      <relation unit="Studienservicecenter Informatik" role="Regular"/>
+      <relation unit="Studienservicecenter Informatik" role="Staff"/>
+    </subject>
+    <subject id="Martin Sandrieser">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Wilfried Gansterer">
+      <relation unit="Theory and Applications of Algorithms" role="Ass.Prof."/>
+    </subject>
+    <subject id="Wolfgang Philipp">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Albert Rafetseder">
+      <relation unit="Future Communication" role="Project"/>
+      <relation unit="Future Communication" role="Prae.Doc."/>
+      <relation unit="Future Communication" role="Regular"/>
+      <relation unit="Future Communication" role="Prae.Doc."/>
+    </subject>
+    <subject id="Simon Tragatschnig">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Prae.Doc."/>
+    </subject>
+    <subject id="Wilfried Grossmann">
+      <relation unit="Knowledge Engineering" role="Univ.Prof."/>
+      <relation unit="Fachdidaktik" role="Univ.Prof."/>
+    </subject>
+    <subject id="Eduard Mehofer">
+      <relation unit="Scientific Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Franz Staffel">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Enes Bajrovic">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Gerhard Sageder">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Angelika Wiesinger">
+      <relation unit="Scientific Computing" role="Regular"/>
+      <relation unit="Scientific Computing" role="Staff"/>
+    </subject>
+    <subject id="Stefan Schiebeck">
+      <relation unit="Multimedia Information Systems" role="Project"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Nadine Klein">
+      <relation unit="Dekanat Informatik" role="Regular"/>
+      <relation unit="Dekanat Informatik" role="Staff"/>
+    </subject>
+    <subject id="Alexander Bergmayr">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Prae.Doc."/>
+    </subject>
+    <subject id="Sonja Kabicher-Fuchs">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Prae.Doc."/>
+    </subject>
+    <subject id="Karl Prikopa">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Patrik Burzynski">
+      <relation unit="Knowledge Engineering" role="Project"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Bernhard Haslhofer">
+      <relation unit="Multimedia Information Systems" role="Project"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Werner Schr&#xF6;ttner">
+      <relation unit="Dekanat Informatik" role="Regular"/>
+      <relation unit="Dekanat Informatik" role="Staff"/>
+    </subject>
+    <subject id="Rudolf H&#xFC;rner">
+      <relation unit="Entertainment Computing" role="Regular"/>
+      <relation unit="Entertainment Computing" role="Staff"/>
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Staff"/>
+    </subject>
+    <subject id="Uwe Zdun">
+      <relation unit="Software Architectures" role="Univ.Prof."/>
+    </subject>
+    <subject id="Ewald Hellerschmid">
+      <relation unit="Data Analytics and Computing" role="Regular"/>
+      <relation unit="Data Analytics and Computing" role="Staff"/>
+    </subject>
+    <subject id="Peter Brezany">
+      <relation unit="Scientific Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Axel Kittenberger">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Staff"/>
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Staff"/>
+    </subject>
+    <subject id="Helmut Wanek">
+      <relation unit="Knowledge Engineering" role="Senior Lecturer"/>
+      <relation unit="Workflow Systems and Technology" role="Senior Lecturer"/>
+    </subject>
+    <subject id="Monika Hofer-Mozelt">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Staff"/>
+    </subject>
+    <subject id="Marek Lenart">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Staff"/>
+    </subject>
+    <subject id="Ivo Hofacker">
+      <relation unit="Bioinformatics and Computational Biology" role="Univ.Prof."/>
+    </subject>
+    <subject id="Niksa Visic">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Prae.Doc."/>
+    </subject>
+    <subject id="Martin Starnberger">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Peter Kalchgruber">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Andreas Janecek">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Danupon Nanongkai">
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Post.Doc."/>
+    </subject>
+    <subject id="Hans-Georg Fill">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Post.Doc."/>
+    </subject>
+    <subject id="J&#xFC;rgen Mangler">
+      <relation unit="Workflow Systems and Technology" role="Project"/>
+      <relation unit="Workflow Systems and Technology" role="Prae.Doc."/>
+    </subject>
+    <subject id="Gerhard Niederbrucker">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Gerhard Pernecker">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Staff"/>
+    </subject>
+    <subject id="Christian Mader">
+      <relation unit="Multimedia Information Systems" role="Project"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Dey-Fuch Chiu">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Martin Polaschek">
+      <relation unit="Workflow Systems and Technology" role="Ass.Prof."/>
+    </subject>
+    <subject id="Ramona Bruckner">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Staff"/>
+    </subject>
+    <subject id="Stephanie Arzberger">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Staff"/>
+    </subject>
+    <subject id="Margit Schwab">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Prae.Doc."/>
+    </subject>
+    <subject id="Kurt Tutschku">
+      <relation unit="Future Communication" role="Univ.Prof."/>
+      <relation unit="Future Communication" role="Univ.Prof."/>
+    </subject>
+    <subject id="Thomas Haitzer">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Prae.Doc."/>
+    </subject>
+    <subject id="Matej Nezveda">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Erich Schikuta">
+      <relation unit="Workflow Systems and Technology" role="Univ.Prof."/>
+    </subject>
+    <subject id="Gerald Quirchmayr">
+      <relation unit="Multimedia Information Systems" role="Univ.Prof."/>
+    </subject>
+    <subject id="Doris Aberham">
+      <relation unit="Studienservicecenter Informatik" role="Regular"/>
+      <relation unit="Studienservicecenter Informatik" role="Staff"/>
+    </subject>
+    <subject id="Ludovit Lifka">
+      <relation unit="Scientific Computing" role="Regular"/>
+      <relation unit="Scientific Computing" role="Staff"/>
+    </subject>
+    <subject id="Florian Metzger">
+      <relation unit="Future Communication" role="Regular"/>
+      <relation unit="Future Communication" role="Prae.Doc."/>
+    </subject>
+    <subject id="Werner Robitza">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Sebastian Krinninger">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Heinz Achtsnit">
+      <relation unit="Dekanat Informatik" role="Regular"/>
+      <relation unit="Dekanat Informatik" role="Staff"/>
+    </subject>
+    <subject id="Werner Winiwarter">
+      <relation unit="Data Analytics and Computing" role="Univ.Prof."/>
+    </subject>
+    <subject id="Andrea Hess">
+      <relation unit="Entertainment Computing" role="Regular"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Jan Stankovsky">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+    </subject>
+    <subject id="Elaheh Momeni Roochi">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Peter Kindermann">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+    </subject>
+    <subject id="Monika Gregor">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+      <relation unit="Fachdidaktik" role="Regular"/>
+      <relation unit="Fachdidaktik" role="Staff"/>
+    </subject>
+    <subject id="Stefan Zander">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Prae.Doc."/>
+    </subject>
+    <subject id="Christoph Czepa">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Stefan Schulze Grotthoff">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+    <subject id="Patrick Gaubatz">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Prae.Doc."/>
+    </subject>
+    <subject id="David Stezenbach">
+      <relation unit="Future Communication" role="Regular"/>
+      <relation unit="Future Communication" role="Prae.Doc."/>
+    </subject>
+    <subject id="Martin Paul">
+      <relation unit="Scientific Computing" role="Regular"/>
+      <relation unit="Scientific Computing" role="Staff"/>
+    </subject>
+    <subject id="Bernhard Gruber">
+      <relation unit="Future Communication" role="Regular"/>
+      <relation unit="Future Communication" role="Staff"/>
+    </subject>
+    <subject id="Yohann Pitrey Helpiquet">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Yuriy Kaniovskyi">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Manuela Schena">
+      <relation unit="Multimedia Information Systems" role="Project"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+    </subject>
+    <subject id="Dominik Hofbauer">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Dimitris Karagiannis">
+      <relation unit="Knowledge Engineering" role="Univ.Prof."/>
+    </subject>
+    <subject id="Tobias Hildebrandt">
+      <relation unit="Workflow Systems and Technology" role="Project"/>
+      <relation unit="Workflow Systems and Technology" role="Prae.Doc."/>
+    </subject>
+    <subject id="Elena-Teodora Miron">
+      <relation unit="Knowledge Engineering" role="Project"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Thomas Treutner">
+      <relation unit="Entertainment Computing" role="Regular"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Diana Schobl">
+      <relation unit="Multimedia Information Systems" role="Regular"/>
+      <relation unit="Multimedia Information Systems" role="Staff"/>
+    </subject>
+    <subject id="Tanja Schwind">
+      <relation unit="Entertainment Computing" role="Regular"/>
+      <relation unit="Entertainment Computing" role="Staff"/>
+      <relation unit="Theory and Applications of Algorithms" role="Regular"/>
+      <relation unit="Theory and Applications of Algorithms" role="Staff"/>
+    </subject>
+    <subject id="Maria Leitner">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Prae.Doc."/>
+    </subject>
+    <subject id="Renate Motschnig">
+      <relation unit="Fachdidaktik" role="Univ.Prof."/>
+    </subject>
+    <subject id="Patrik Hummelbrunner">
+      <relation unit="Entertainment Computing" role="Project"/>
+      <relation unit="Entertainment Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Xiulian Benesch">
+      <relation unit="Knowledge Engineering" role="Regular"/>
+      <relation unit="Knowledge Engineering" role="Staff"/>
+    </subject>
+    <subject id="Jamila Baier-Mathews">
+      <relation unit="Software Architectures" role="Regular"/>
+      <relation unit="Software Architectures" role="Staff"/>
+      <relation unit="Future Communication" role="Regular"/>
+      <relation unit="Future Communication" role="Staff"/>
+    </subject>
+    <subject id="Wolfgang Klas">
+      <relation unit="Multimedia Information Systems" role="Univ.Prof."/>
+    </subject>
+    <subject id="Christian Cenker">
+      <relation unit="Data Analytics and Computing" role="Ass.Prof."/>
+      <relation unit="Fachdidaktik" role="Ass.Prof."/>
+    </subject>
+    <subject id="Martin K&#xF6;hler">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Andreas W&#xF6;ber">
+      <relation unit="Workflow Systems and Technology" role="Regular"/>
+      <relation unit="Workflow Systems and Technology" role="Staff"/>
+    </subject>
+    <subject id="Michaela Parzer">
+      <relation unit="Data Analytics and Computing" role="Regular"/>
+      <relation unit="Data Analytics and Computing" role="Staff"/>
+    </subject>
+    <subject id="Monika Henzinger">
+      <relation unit="Theory and Applications of Algorithms" role="Univ.Prof."/>
+    </subject>
+    <subject id="Sabri Pllana">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Stefanie Rinderle-Ma">
+      <relation unit="Workflow Systems and Technology" role="Univ.Prof."/>
+    </subject>
+    <subject id="Ibrahim Elsayed">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Ewa Ciecierska">
+      <relation unit="Scientific Computing" role="Project"/>
+      <relation unit="Scientific Computing" role="Prae.Doc."/>
+    </subject>
+    <subject id="Angelina Vidali">
+      <relation unit="Theory and Applications of Algorithms" role="Project"/>
+      <relation unit="Theory and Applications of Algorithms" role="Prae.Doc."/>
+    </subject>
+  </subjects>
+</organisation>

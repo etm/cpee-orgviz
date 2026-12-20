@@ -1,0 +1,27 @@
+{
+  "name": "cpee-orgviz",
+  "version": "1.0.0",
+  "description": "Visualisation and editing of organisation models (OrBAC, AW-RBAC) used by the Cloud Process Execution Engine (cpee.org).",
+  "keywords": ["organisation", "rbac", "orbac", "svg", "visualization", "cpee"],
+  "license": "LGPL-3.0-or-later",
+  "author": "Juergen \"eTM\" Mangler <juergen.mangler@gmail.com>",
+  "style": "lib/orgviz.css",
+  "files": [
+    "index.html",
+    "lib/",
+    "examples/",
+    "bin/",
+    "README.md"
+  ],
+  "bin": {
+    "cpee-orgviz": "bin/cpee-orgviz"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "dependencies": {
+    "jquery": "^4.1.0",
+    "relaxnguijs": "^1.1.12",
+    "uidashjs": "^1.1.8"
+  }
+}
