@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "jquery": "^4.1.0",
-    "relaxnguijs": "^1.1.12",
+    "relaxnguijs": "^1.1.14",
     "uidashjs": "^1.1.8"
   }
 }
