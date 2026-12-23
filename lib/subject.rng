@@ -21,6 +21,11 @@
   <attribute name="id" rngui:label="Name">
     <data type="string" rngui:label="Name"/>
   </attribute>
+  <optional>
+    <attribute name="uid" rngui:label="UID">
+      <data type="string" rngui:label="UID"/>
+    </attribute>
+  </optional>
   <group rngui:header="Relations">
     <zeroOrMore rngui:label="Add Relation">
       <element name="relation">
