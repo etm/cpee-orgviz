@@ -22,6 +22,15 @@ https://localhost/orgviz/?model=examples/organisation_informatik.xml&view=list
 kept in the page and a Download tab appears), `view`
 is `flower` (default) or `list`, and `debug` logs the computed graph.
 
+If the location of the model sends change notifications as server-sent events
+(an `EventSource` on its url, as
+[cpee-dstore](https://github.com/etm/cpee-dstore) offers), changes made
+elsewhere are loaded: without local changes at once, with unsaved details or
+changes only kept locally a bubble asks whether to load them. If the model is
+deleted, the page is blanked and the browser tab closes (browsers only allow
+that for tabs opened by a script, otherwise a bubble says that it was
+deleted).
+
 ## Dependencies
 
 * [jQuery](https://jquery.com)
